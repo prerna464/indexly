@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -60,6 +60,7 @@
           <div class="nav-dropdown-menu">
             <a href="sp500-vs-nasdaq100.html" class="nav-dropdown-link">S&amp;P 500 vs NASDAQ 100</a>
             <a href="sp500-vs-dow-jones.html" class="nav-dropdown-link">S&amp;P 500 vs Dow Jones</a>
+            <a href="nifty50-vs-sp500.html" class="nav-dropdown-link">Nifty 50 vs S&amp;P 500</a>
           </div>
         </div>
 
@@ -137,7 +138,7 @@
           <!-- populated by compare.js -->
         </tbody>
       </table>
-      <p class="compare-risk-note">Metrics update automatically based on the date range selected above. Sharpe Ratio uses CAGR and annualized volatility, not daily excess-return statistics — see <a href="methodology-compare.html">methodology</a> for details.</p>
+      <p class="compare-risk-note">Metrics update automatically based on the date range selected above. Returns are price returns based on index closing values and exclude dividends.Sharpe Ratio uses CAGR and annualized volatility, not daily excess-return statistics — see <a href="methodology-compare.html">methodology</a> for details.</p>
     </section>
 
     <!-- ============ CURRENT INDEX CHARACTERISTICS (static) ============ -->
@@ -253,13 +254,25 @@
       </div>
     </div>
 
-    <!-- ============ RELATED COMPARISON (S&P 500 vs Dow Jones) ============ -->
+    <!-- ============ RELATED COMPARISONS ============ -->
     <section class="related-compare">
-      <div class="related-compare-card">
-        <p class="related-compare-eyebrow">Related comparison</p>
-        <h2 class="related-compare-title">S&amp;P 500 vs Dow Jones</h2>
-        <p class="related-compare-desc">Compare the S&amp;P 500 and the Dow Jones Industrial Average — two iconic U.S. stock market indexes with very different construction methods and historical performance characteristics.</p>
-        <a href="sp500-vs-dow-jones.html" class="related-compare-btn">Compare now →</a>
+      <div class="related-compare-grid">
+        <div class="related-compare-card">
+          <div>
+            <p class="related-compare-eyebrow">Related comparison</p>
+            <h2 class="related-compare-title">S&amp;P 500 vs Dow Jones</h2>
+            <p class="related-compare-desc">Compare the S&amp;P 500 and the Dow Jones Industrial Average — two iconic U.S. stock market indexes with very different construction methods and historical performance characteristics.</p>
+          </div>
+          <a href="sp500-vs-dow-jones.html" class="related-compare-btn">Compare now →</a>
+        </div>
+        <div class="related-compare-card">
+          <div>
+            <p class="related-compare-eyebrow">Related comparison</p>
+            <h2 class="related-compare-title">Nifty 50 vs S&amp;P 500</h2>
+            <p class="related-compare-desc">Compare India's Nifty 50 with the S&amp;P 500 in local currency, USD-adjusted or INR-adjusted terms — returns, risk and how Indian and U.S. investors can access each.</p>
+          </div>
+          <a href="nifty50-vs-sp500.html" class="related-compare-btn">Compare now →</a>
+        </div>
       </div>
     </section>
 

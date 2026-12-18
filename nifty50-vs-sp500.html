@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="canonical" href="https://benchreturn.com/nifty50-vs-sp500.html" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <title>Nifty 50 vs S&P 500 — Compare Returns in INR and USD | BenchReturn</title>
+  <meta
+    name="description"
+    content="Compare Nifty 50 vs S&P 500 returns in local currency, USD-adjusted or INR-adjusted terms — CAGR, volatility, max drawdown and Sharpe ratio over any date range."
+  />
+
+  <meta
+    property="og:title"
+    content="Nifty 50 vs S&P 500 — Compare Returns in INR and USD | BenchReturn"
+  />
+  <meta
+    property="og:description"
+    content="Nifty 50 vs S&P 500 returns in USD and INR, adjusted for historical USD/INR moves — free, no login required."
+  />
+  <meta property="og:image" content="https://benchreturn.com/og-image.png" />
+  <meta property="og:url" content="https://benchreturn.com/nifty50-vs-sp500.html" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- ============ HEADER (same as index.html with Compare dropdown) ============ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="12" width="4" height="7" rx="1" fill="currentColor"/>
+            <rect x="8" y="7" width="4" height="12" rx="1" fill="currentColor"/>
+            <rect x="15" y="2" width="4" height="17" rx="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="logo-text">Bench<em>Return</em></span>
+      </a>
+
+      <nav class="header-nav" id="headerNav">
+        <a href="index.html" class="nav-link">Markets</a>
+
+        <div class="nav-dropdown">
+          <button class="nav-link nav-dropdown-toggle" id="compareToggle" aria-haspopup="true" aria-expanded="false">
+            Compare <span class="nav-caret">▾</span>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="nifty50-vs-sp500.html" class="nav-dropdown-link">Nifty 50 vs S&amp;P 500</a>
+            <a href="sp500-vs-nasdaq100.html" class="nav-dropdown-link">S&amp;P 500 vs NASDAQ 100</a>
+            <a href="sp500-vs-dow-jones.html" class="nav-dropdown-link">S&amp;P 500 vs Dow Jones</a>
+          </div>
+        </div>
+
+        <a href="methodology-compare.html" class="nav-link">Methodology</a>
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ PAGE TITLE / INTRO ============ -->
+    <section class="page-intro">
+      <p class="eyebrow">Head-to-head comparison</p>
+      <h1 class="page-title">Nifty 50 vs S&amp;P 500</h1>
+      <h2 class="page-subtitle">Compare India's Nifty 50 and the U.S. S&amp;P 500 in local currency, U.S. dollars or Indian rupees across any time period</h2>
+
+      <p class="page-sub">The Nifty 50 and S&amp;P 500 represent two different equity markets, with different sector exposures, currency risks, and investment access. Which performed better depends on the measurement period and the currency used. Use BenchReturn to compare their historical returns and risk over the same date range.</p>
+
+      <p class="page-sub">The Nifty 50 represents 50 large, liquid companies selected from India's eligible large-cap universe, while the S&amp;P 500 represents 500 leading large-cap companies across the U.S. equity market. The two indexes are quoted in different currencies—Indian rupees (INR) and U.S. dollars (USD). BenchReturn lets you compare their historical performance in local currencies or convert both into a common currency to account for USD/INR movements.</p>
+    </section>
+
+    <!-- ============ RANGE SELECTOR (sticky, same as homepage) ============ -->
+    <section class="range-bar" aria-label="Select time range">
+      <div class="range-bar-inner">
+        <button class="range-btn" data-range="1D">1D</button>
+        <button class="range-btn" data-range="5D">5D</button>
+        <button class="range-btn" data-range="1M">1M</button>
+        <button class="range-btn" data-range="3M">3M</button>
+        <button class="range-btn" data-range="6M">6M</button>
+        <button class="range-btn" data-range="YTD">YTD</button>
+        <button class="range-btn active" data-range="1Y">1Y</button>
+      </div>
+
+      <p class="last-updated-inline">Last updated: <strong id="lastUpdatedDate"></strong> <span class="last-updated-note">· Market close data</span></p>
+
+      <p class="range-context" id="rangeContext">Showing returns for the trailing 1 year, as of <span id="asOfDate"></span></p>
+    </section>
+
+    <!-- ============ CUSTOM DATE BAR ============ -->
+    <div class="custom-range-panel" id="customRangePanel">
+      <button class="range-btn range-btn-custom" data-range="CUSTOM">Custom</button>
+      <label>From <input type="date" id="customFrom" disabled /></label>
+      <label>To <input type="date" id="customTo" disabled /></label>
+      <button class="apply-btn" id="applyCustomRange" disabled>Apply</button>
+    </div>
+
+    <!-- ============ CURRENCY MODE BAR ============ -->
+    <section class="currency-bar" aria-label="Currency mode">
+      <div class="currency-bar-top">
+        <span class="currency-bar-label">Currency mode</span>
+        <div class="currency-toggle" role="group" aria-label="Choose currency for the comparison">
+          <button type="button" class="currency-btn active" data-currency="local" aria-pressed="true">Local Currency <span class="currency-sub">Nifty in INR · S&amp;P 500 in USD</span></button>
+          <button type="button" class="currency-btn" data-currency="usd" aria-pressed="false">USD Adjusted <span class="currency-sub">Both in USD</span></button>
+          <button type="button" class="currency-btn" data-currency="inr" aria-pressed="false">INR Adjusted <span class="currency-sub">Both in INR</span></button>
+        </div>
+      </div>
+      <p class="currency-note" id="currencyNote"><span class="note-full">Local currency mode shows the Nifty 50 in Indian rupees (INR) and the S&amp;P 500 in U.S. dollars (USD), exactly as each index is quoted, without adjusting for exchange-rate moves.</span><span class="note-short">Local currency mode shows the Nifty 50 in INR and the S&amp;P 500 in USD, exactly as quoted, with no exchange-rate adjustment.</span></p>
+      <p class="currency-warning" id="currencyWarning" hidden></p>
+    </section>
+
+    <!-- ============ FULL-WIDTH COMPARISON CHART ============ -->
+    <section class="panel compare-chart-panel">
+      <h2 class="panel-title">Comparison Chart</h2>
+      <div class="chart-wrap compare-chart-wrap">
+        <canvas id="compareChart"></canvas>
+      </div>
+    </section>
+
+    <!-- ============ PERFORMANCE & RISK TABLE ============ -->
+    <section class="panel compare-metrics-panel">
+      <h2 class="panel-title">Performance &amp; Risk Comparison</h2>
+      <table class="compare-table" id="riskTable">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th data-key="nifty50" data-name="Nifty 50">Nifty 50</th>
+            <th data-key="sp500" data-name="S&amp;P 500">S&amp;P 500</th>
+          </tr>
+        </thead>
+        <tbody id="riskTableBody">
+          <!-- populated by compare.js -->
+        </tbody>
+      </table>
+      <p class="compare-risk-note">Metrics update automatically based on the date range selected above. Sharpe Ratio uses CAGR and annualized volatility, not daily excess-return statistics, and a risk-free rate that matches the currency shown: 4.05% (U.S. 4-week T-bill) for USD and 5.88% (India 91-day T-bill) for INR — see <a href="methodology-compare.html#sharpe-ratio">methodology</a> for details.</p>
+<p class="compare-risk-note">
+Historical returns are based on index price performance and exclude reinvested dividends.
+</p>
+    </section>
+
+    <!-- ============ INDEX CHARACTERISTICS: INDIA vs U.S. (static) ============ -->
+    <section class="panel compare-static-panel">
+      <h2 class="panel-title">Index Characteristics: India vs. U.S.</h2>
+      <table class="compare-table compare-table--text" id="staticTable">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Nifty 50</th>
+            <th>S&amp;P 500</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="compare-group"><th colspan="3" scope="colgroup">Market &amp; structure</th></tr>
+          <tr><td>Home Market</td><td>India: National Stock Exchange (NSE)</td><td>United States: NYSE and Nasdaq exchanges</td></tr>
+          <tr><td>Base Currency</td><td>Indian rupee (₹ INR)</td><td>U.S. dollar ($ USD)</td></tr>
+          <tr><td>Number of Constituents</td><td>50</td><td>~500 companies</td></tr>
+          <tr><td>Share of Home Market</td><td>~44% of India's total market cap (NSE, Feb 2026)</td><td>~80% of U.S. market cap (source: S&P Dow Jones Indices, the S&P 500's publisher)</td></tr>
+
+          <tr class="compare-group"><th colspan="3" scope="colgroup">Concentration &amp; sectors</th></tr>
+          <tr><td>Top 10 Stocks' Weight</td><td>~53% (Aug 2026)</td><td>~39% (Sep 2026)</td></tr>
+          <tr><td>Largest Stock</td><td>HDFC Bank, ~10%</td><td>Nvidia, ~8%</td></tr>
+          <tr><td>Top Sectors</td><td>Financial Services ~37%, Oil &amp; Gas ~9%, IT ~7–8% (Sep 2026)</td><td>Information Technology ~38–40%, Financials ~12%, Health Care ~9% (mid-to-late 2026)</td></tr>
+          <tr><td>Main Return Drivers</td><td>Bank and lender earnings, domestic SIP flows, foreign portfolio flows, crude oil prices, the rupee</td><td>Mega-cap tech earnings, Federal Reserve policy and U.S. bond yields</td></tr>
+
+          <tr class="compare-group"><th colspan="3" scope="colgroup">Valuation &amp; income (approximate)</th></tr>
+          <tr><td>P/E Ratio (Trailing)</td><td>~20.9× (NSE, 17 Dec 2026)</td><td>~20.1x (WSJ, 17 Dec 2026) </td></tr>
+          <tr><td>Dividend Yield</td><td>~1.33%  </td><td>~1.149% </td></tr>
+
+          <tr class="compare-group"><th colspan="3" scope="colgroup">Trading hours &amp; timing</th></tr>
+          <tr><td>Trading Hours (IST)</td><td>9:15 AM – 3:30 PM</td><td>8:00 PM – 2:30 AM (Nov–Mar, EST)<br>7:00 PM – 1:30 AM (Mar–Nov, EDT)</td></tr>
+          <tr><td>Overlap &amp; Overnight Gap</td><td>No overlap with the U.S. session. The Nifty opens about 7–8 hours after the U.S. close, so the U.S. session's moves show up as an opening gap. GIFT Nifty futures trade before and after NSE hours also, are the usual early signal.</td><td>Opens 3.5–4.5 hours after NSE closes, so India's day is already priced in. U.S. index futures trade about 23 hours a day, from Sunday evening to Friday evening (U.S. Eastern Time), so news that arrives while the stock exchanges are closed is already reflected in prices by the open. This usually keeps the opening gap small.</td></tr>
+
+          <tr class="compare-group"><th colspan="3" scope="colgroup">Currency, access &amp; tax</th></tr>
+          <tr><td>Currency Effect</td><td>A U.S. (USD) investor also bears USD/INR risk: rupee weakness lowers the dollar return.</td><td>An Indian (INR) investor also bears USD/INR risk: rupee weakness raises the rupee return.</td></tr>
+          <tr><td>Access for Indian Residents</td><td>Direct, in rupees: Nifty 50 ETFs on NSE or index funds through any Indian fund house.</td><td>Indirect only: Indian international funds (often paused or capped by the industry-wide $7 billion overseas limit), U.S. ETFs bought via LRS (up to $250,000 per financial year; 20% TCS above ₹10 lakh, adjustable against tax) or GIFT City IFSC funds.</td></tr>
+          <tr><td>Access for U.S. Investors</td><td>U.S.-listed ETF such as INDY, which tracks the Nifty 50, or a broker that offers NSE access.</td><td>Direct: VOO, IVV, SPY, SPLG, plus options and futures.</td></tr>
+          <tr><td>Tax for Indian Residents</td><td>Gains from Indian equity mutual funds are taxed under India's domestic equity capital-gains rules. Profits from units held for up to 12 months are taxed as short-term capital gains (STCG), while profits from units held for more than 12 months are taxed as long-term capital gains (LTCG). Each category has its own tax rate.</td><td>For Indian investors, international mutual funds and fund-of-funds that are not listed on a stock exchange are generally taxed as non-equity investments. Gains are taxed at 12.5% (without indexation) if you hold the investment for more than 24 months. If you sell it within 24 months, the gains are taxed at your applicable income-tax slab rate. Direct foreign-listed ETFs also use the 24-month threshold. International ETFs listed on NSE/BSE count as listed securities, so their long-term threshold is 12 months. Tax rules change, and this is general information, not tax advice.</td></tr>
+        </tbody>
+      </table>
+      <p class="compare-note">Valuation and index-characteristic figures are periodic snapshots, not live data. P/E ratios and dividend yields are updated periodically using the latest available market and earnings data. Other figures are updated when relevant index characteristics change. These figures are independent of the date range and currency mode selected above.</p>
+    </section>
+
+    <!-- ============ KEY TAKEAWAYS ============ -->
+    <section class="explainer compare-explainer">
+      <h2 class="panel-title">Key Takeaways</h2>
+      <div class="takeaway-grid">
+        <div class="takeaway-card is-nifty">
+          <h3>If you invest from India (₹)</h3>
+          <ul>
+            <li>The Nifty 50 is your home-market benchmark. Your returns from the S&P 500 are also affected by USD/INR exchange-rate movements, so use INR Adjusted mode to see how they translate into rupees.</li>
+            <li>The two indexes have different risk exposures: the Nifty 50 has a larger allocation to financials (around 37%), while the S&P 500 has a larger allocation to technology (around 38–40%).</li>
+            <li>Investing in the S&P 500 involves additional steps, such as LRS requirements, TCS and fund-house limits. So, compare the overall costs and convenience, not just the returns.</li>
+            <li>The U.S. market closes after midnight IST. As a result, overnight movements in the S&P 500 are reflected in the Nifty when it opens at 9:15 AM. GIFT Nifty can offer an early indication of that move.</li>
+          </ul>
+        </div>
+        <div class="takeaway-card is-sp500">
+          <h3>If you invest from the U.S. ($)</h3>
+          <ul>
+            <li>The S&P 500 is your home-market benchmark. The Nifty 50's return in dollars is affected by both its rupee return and changes in the rupee's value against the dollar, so use USD Adjusted mode for a more meaningful comparison.</li>
+            <li>The Nifty 50's top 10 companies account for around 53% of the index, compared with around 39% for the S&P 500. However, the Nifty's concentration is mainly in banks and Reliance, rather than a handful of large technology platforms.</li>
+            <li>INDY tracks the Nifty 50 and has an expense ratio of 0.65%, compared with around 0.02–0.03% for some of the lowest-cost S&P 500 ETFs. This makes fund costs an important part of the comparison.</li>
+            <li>U.S.-listed India ETFs continue to trade while the NSE is closed. Their market prices can therefore move away from their net asset value (NAV), resulting in a small premium or discount.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DIFFERENCE BETWEEN THE INDEXES ============ -->
+    <section class="explainer compare-explainer">
+      <h2 class="panel-title">Difference Between the Indexes</h2>
+      <p><strong>What each index represents:</strong> The Nifty 50 tracks 50 of the largest and most liquid companies listed on India's National Stock Exchange and is widely used as the benchmark for the Indian equity market. The S&amp;P 500 tracks 500 leading large-cap U.S. companies across a broad range of industries.</p>
+      <p><strong>Currency:</strong> The Nifty 50 is quoted in Indian rupees and the S&amp;P 500 in U.S. dollars. A rupee return and a dollar return are not directly comparable, because the USD/INR exchange rate moves too. Over the long run the rupee has tended to weaken against the dollar, which lowers the Nifty 50's return when it is measured in dollars.</p>
+      <p><strong>Why the currency mode matters:</strong> Local Currency mode shows each index as quoted. USD Adjusted mode converts the Nifty 50 into dollars, showing what a dollar-based investor would have earned. INR Adjusted mode converts the S&amp;P 500 into rupees, showing what an Indian investor holding the U.S. index would have earned.</p>
+      <p><strong>Diversification:</strong> The S&amp;P 500 holds 500 companies, while the Nifty 50 holds 50, so the Nifty 50 is more concentrated in its largest constituents and in a few sectors such as financial services.</p>
+      <p><strong>Sector exposure:</strong> The S&amp;P 500 has a heavy technology and healthcare presence alongside financials, industrials and consumer sectors. The Nifty 50 has large weights in financial services, information technology, energy and consumer businesses.</p>
+      <p><strong>Volatility and drawdowns:</strong> Risk metrics depend on the period and the currency mode selected. Adjusting for currency can raise or lower volatility, because exchange-rate moves add to or offset the index's own moves. Past patterns do not guarantee future results.</p>
+      <p><strong>Historical performance:</strong> Which index performed better varies by market cycle and by currency. Comparing both indexes over the same date range, in the same currency, gives a more meaningful view than relying on a single period or on mixed-currency figures.</p>
+    </section>
+
+    <!-- ============ HOW TO INVEST ============ -->
+    <section class="explainer compare-invest">
+      <h2 class="panel-title">How to Invest in the Nifty 50 and the S&amp;P 500</h2>
+
+      <p>Investors cannot buy an index directly. Instead, they can get exposure through <strong>ETFs or index funds</strong> that track the Nifty 50 or the S&amp;P 500.</p>
+
+      <h3>Nifty 50 exposure</h3>
+
+      <p>Indian residents can buy Nifty 50 ETFs on NSE or Nifty 50 index funds in rupees, with no foreign account needed. U.S. and other international investors can use a U.S.-listed ETF such as INDY, which tracks the Nifty 50 itself. Taxation and availability depend on local rules.</p>
+
+      <h3>S&amp;P 500 exposure</h3>
+
+      <p>U.S. investors can use ETFs such as VOO, IVV and SPY. Indian residents can buy U.S.-listed S&amp;P 500 ETFs through a global broker under the Liberalised Remittance Scheme (LRS), use Indian international funds when they are open to new money, or use GIFT City funds. Remittance, tax and fund-house limits change, so check current rules before investing.</p>
+
+      <h3>Before choosing a fund</h3>
+
+      <p>The fund is only the vehicle; the index determines the underlying market exposure. Currency is part of the result: an investor who holds a fund in a different currency from the index also takes on the USD/INR exchange rate. Compare expense ratio, tracking difference, liquidity and dividend treatment alongside the index returns.</p>
+
+      <p><strong>Use the currency mode and date range above to compare how the Nifty 50 and the S&amp;P 500 performed in rupees, in dollars and in local currency across different market cycles.</strong></p>
+
+      <p>This comparison is for educational purposes and is not investment advice.</p>
+    </section>
+
+    <h2 class="compare-section-title">Funds &amp; ETFs That Track Each Index</h2>
+    <h4 class="compare-subsection-title">Nifty 50: India-listed and U.S.-listed</h4>
+    <div class="table-scroll">
+      <table class="compare-table etf-table etf-table--wide-use is-nifty">
+        <thead>
+          <tr><th>Ticker</th><th>Full Name</th><th>Issuer</th><th>Expense Ratio</th><th>Primary Use Case</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>INDY</td><td>iShares India 50 ETF</td><td>BlackRock (iShares)</td><td>0.65%</td><td>Nasdaq-listed, priced in dollars. Tracks the Nifty 50 itself; the main route for U.S. investors.</td></tr>
+          <tr><td>NIFTYBEES</td><td>Nippon India ETF Nifty 50 BeES</td><td>Nippon India MF</td><td>~0.04%–0.05%</td><td>Rupee ETF on NSE for Indian residents with a demat account.</td></tr>
+          <tr><td>SETFNIF50</td><td>SBI Nifty 50 ETF</td><td>SBI Funds Management</td><td>~0.05%</td><td>Another rupee ETF on NSE for Indian residents.</td></tr>
+          <tr><td>Index fund</td><td>UTI Nifty 50 Index Fund</td><td>UTI AMC</td><td>~0.22%(Direct)-0.32%(Regular)</td><td>For Indian residents who prefer SIPs in a mutual fund over a demat-traded ETF.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-note">Indian expense ratios differ by plan (direct vs. regular) and change over time, so confirm on the fund's factsheet. INDA (iShares MSCI India) tracks MSCI India, not the Nifty 50.</p>
+
+    <h4 class="compare-subsection-title">S&amp;P 500: U.S.-listed ETFs</h4>
+    <div class="table-scroll">
+      <table class="compare-table etf-table">
+        <thead>
+          <tr><th>Ticker</th><th>Full Name</th><th>Issuer</th><th>Expense Ratio</th><th>Primary Use Case</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>VOO</td><td>Vanguard S&amp;P 500 ETF</td><td>Vanguard</td><td>0.03%</td><td>Most popular retail choice, ultra-low cost, high liquidity.</td></tr>
+          <tr><td>IVV</td><td>iShares Core S&amp;P 500 ETF</td><td>BlackRock</td><td>0.03%</td><td>Institutional &amp; retail standard; top choice for commission-free platforms.</td></tr>
+          <tr><td>SPY</td><td>SPDR S&amp;P 500 ETF Trust</td><td>State Street</td><td>0.0945%</td><td>Oldest &amp; most liquid ETF in the world; heavy volume for options/day trading.</td></tr>
+          <tr><td>SPLG</td><td>SPDR Portfolio S&amp;P 500 ETF</td><td>State Street</td><td>0.02%</td><td>Lowest expense ratio alternative for retail buy-and-hold investors.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="compare-subsection-title">S&amp;P 500: routes for Indian residents</h4>
+    <div class="table-scroll">
+      <table class="compare-table etf-table etf-table--wide-use">
+        <thead>
+          <tr><th>Route</th><th>Example</th><th>Issuer</th><th>Expense Ratio</th><th>Primary Use Case</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LRS + global broker</td><td>VOO or IVV</td><td>Vanguard / BlackRock</td><td>0.03%</td><td>Remit up to $250,000 per financial year. TCS of 20% applies above ₹10 lakh and can be adjusted against your tax.</td></tr>
+          <tr><td>Indian index fund</td><td>Motilal Oswal S&amp;P 500 Index Fund</td><td>Indian fund houses</td><td>0.64%(Direct),1.04%(Regular)</td><td>Rupee SIPs with no foreign account, but new money is often paused or capped by the $7 billion industry-wide overseas limit.</td></tr>
+          <tr><td>GIFT City fund</td><td>IFSC outbound funds</td><td>IFSC-registered managers</td><td>Varies</td><td>Funded through LRS; an alternative when Indian international funds are closed to new money.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="compare-section-title">ETFs for International Investors</h3>
+    <h4>International / European UCITS Alternatives</h4>
+    <div class="intl-etf-group">
+      <h4>S&amp;P 500 UCITS ETFs</h4>
+      <div class="intl-etf-chips">
+        <span class="intl-etf-chip"><strong>CSPX</strong> iShares Core S&amp;P 500 UCITS ETF — Accumulating</span>
+        <span class="intl-etf-chip"><strong>VUSA</strong> Vanguard S&amp;P 500 UCITS ETF — Distributing</span>
+      </div>
+      <p class="compare-note">Europe-listed India ETFs often track MSCI India rather than the Nifty 50, so check the benchmark before buying.</p>
+    </div>
+
+    <!-- ============ FAQ ============ -->
+    <section class="explainer compare-explainer" id="faq">
+      <h2 class="panel-title">Nifty 50 vs S&amp;P 500: Frequently Asked Questions</h2>
+
+      <div class="faq-grid">
+      <div class="faq-col">
+      <details class="faq-item">
+        <summary>Which is better, the Nifty 50 or the S&amp;P 500?</summary>
+        <p>Neither wins in every period. The answer depends on the date range and on the currency you measure in. Use the range buttons and the currency modes above to compare both over the same window, and remember that many investors hold both for geographic and sector diversification.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Why does the currency mode change the result?</summary>
+        <p>The Nifty 50 is priced in rupees and the S&amp;P 500 in dollars, and USD/INR moves too. When the rupee weakens, the Nifty's dollar return falls below its rupee return, and the S&amp;P 500's rupee return rises above its dollar return. USD Adjusted and INR Adjusted modes put both indexes in one currency.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can Indian residents invest in the S&amp;P 500?</summary>
+        <p>Yes, indirectly. Options include U.S.-listed ETFs bought through a global broker under the LRS (up to $250,000 per financial year, with 20% TCS above ₹10 lakh), Indian international funds, and GIFT City funds. Indian funds that invest overseas are limited by an industry-wide $7 billion cap, so many have paused new investments. Check current rules before investing.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can U.S. investors invest in the Nifty 50?</summary>
+        <p>Yes. The iShares India 50 ETF (INDY) trades on Nasdaq and tracks the Nifty 50, with a 0.65% expense ratio. The more popular INDA tracks MSCI India instead, so the two are not identical exposures. Some international brokers also offer direct access to NSE stocks.</p>
+      </details>
+      </div>
+
+      <div class="faq-col">
+      <details class="faq-item">
+        <summary>When do the two markets trade, and what is the overnight gap?</summary>
+        <p>NSE trades 9:15 AM to 3:30 PM IST. The U.S. market trades 8:00 PM to 2:30 AM IST in winter and 7:00 PM to 1:30 AM IST in summer. The sessions never overlap, so the Nifty opens with a gap that reflects what the U.S. did overnight, while the S&amp;P 500 opens after India's day has already ended.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What is GIFT Nifty?</summary>
+        <p>GIFT Nifty is a dollar-denominated Nifty 50 futures contract traded on NSE International Exchange in GIFT City. It trades in two long sessions that bracket the regular NSE day (as of November 2026, roughly 5:15 AM to 3:40 PM and 4:05 PM to 2:45 AM IST), so traders use it as an early signal for the Nifty's opening. Check NSE IX for current timings.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is the Nifty 50 riskier because it has only 50 stocks?</summary>
+        <p>Not automatically. The Nifty has fewer stocks and a higher top-10 weight (~53% vs ~39%) and is heavy in financials, while the S&amp;P 500 has recently become heavily weighted toward technology. Compare the volatility and maximum drawdown figures above for your chosen period and currency.</p>
+      </details>
+      </div>
+      </div>
+    </section>
+
+    <!-- ============ RELATED COMPARISONS ============ -->
+    <section class="related-compare">
+      <div class="related-compare-grid">
+        <div class="related-compare-card">
+          <div>
+            <p class="related-compare-eyebrow">Related comparison</p>
+            <h2 class="related-compare-title">S&amp;P 500 vs NASDAQ 100</h2>
+            <p class="related-compare-desc">Compare the S&amp;P 500 with the technology-heavy NASDAQ 100 — a broad market benchmark against a growth-concentrated one, across any time period.</p>
+          </div>
+          <a href="sp500-vs-nasdaq100.html" class="related-compare-btn">Compare now →</a>
+        </div>
+        <div class="related-compare-card">
+          <div>
+            <p class="related-compare-eyebrow">Related comparison</p>
+            <h2 class="related-compare-title">S&amp;P 500 vs Dow Jones</h2>
+            <p class="related-compare-desc">Compare the S&amp;P 500 with the 30-stock, price-weighted Dow Jones Industrial Average — a broad market benchmark against a blue-chip one, across any time period.</p>
+          </div>
+          <a href="sp500-vs-dow-jones.html" class="related-compare-btn">Compare now →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DISCLAIMER ============ -->
+    <section class="explainer compare-disclaimer">
+      <p><strong>Disclaimer:</strong> This comparison is for informational purposes only and does not constitute investment advice. Past performance does not predict future results. Currency-adjusted figures use daily USD/INR closing rates and are approximate. ETF mentions are illustrative, not recommendations — always do your own research or consult a licensed financial advisor.</p>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="12" width="4" height="7" rx="1" fill="currentColor"/>
+            <rect x="8" y="7" width="4" height="12" rx="1" fill="currentColor"/>
+            <rect x="15" y="2" width="4" height="17" rx="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="logo-text">Bench<em>Return</em></span>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="about.html">About</a>
+        <a href="methodology-compare.html">Methodology</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </nav>
+
+      <p class="footer-disclaimer">Data is for informational and comparison purposes only. Not investment advice. Index values reflect daily closing prices only and may be delayed.</p>
+      <p class="footer-copy">&copy; 2026 BenchReturn</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/chart.umd.min.js"></script>
+  <script src="assets/js/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script src="assets/js/market-data.js"></script>
+  <script src="assets/js/usdinr-data.js"></script>
+  <script src="assets/js/currency-adjust.js"></script>
+
+  <script>
+    window.COMPARE_CONFIG = {
+      keys: ["nifty50", "sp500"],
+      colors: { nifty50: "#2E86AB", sp500: "#C1432A" },
+      // Annual risk-free rates for the Sharpe ratio, matched to the currency shown. Refresh by hand.
+      // USD: U.S. 4-week T-bill, ~Aug 2026. INR: India 91-day T-bill, RBI auction cut-off yield, Nov 2026 (~5.86-5.93%).
+      riskFree: { USD: 0.0405, INR: 0.0588 }
+    };
+  </script>
+
+  <script src="assets/js/compare.js"></script>
+
+  <!-- ============ SCRIPTS (hamburger + dropdown) ============ -->
+  <script>
+    // Hamburger toggle
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const headerNav = document.getElementById('headerNav');
+
+    if (hamburgerBtn && headerNav) {
+      hamburgerBtn.addEventListener('click', () => {
+        const isOpen = headerNav.classList.toggle('open');
+        hamburgerBtn.setAttribute('aria-expanded', isOpen);
+      });
+    }
+
+    // Dropdown toggle (same as index.html)
+    document.querySelectorAll('.nav-dropdown-toggle').forEach(toggle => {
+      const dropdown = toggle.closest('.nav-dropdown');
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = dropdown.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', isOpen);
+      });
+    });
+
+    // Close dropdowns on outside click
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.nav-dropdown.open').forEach(d => {
+        d.classList.remove('open');
+        const btn = d.querySelector('.nav-dropdown-toggle');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Close dropdowns on Escape key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.nav-dropdown.open').forEach(d => {
+          d.classList.remove('open');
+          const btn = d.querySelector('.nav-dropdown-toggle');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+
+    // FAQPage structured data, generated from the visible FAQ so the two never drift apart
+    (function () {
+      const items = document.querySelectorAll('.faq-item');
+      if (!items.length) return;
+      const ld = document.createElement('script');
+      ld.type = 'application/ld+json';
+      ld.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: Array.from(items, i => ({
+          '@type': 'Question',
+          name: i.querySelector('summary').textContent.trim(),
+          acceptedAnswer: { '@type': 'Answer', text: i.querySelector('p').textContent.trim() }
+        }))
+      });
+      document.head.appendChild(ld);
+    })();
+  </script>
+</body>
+</html>
