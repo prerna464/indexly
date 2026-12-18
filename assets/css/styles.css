@@ -317,12 +317,6 @@ main {
 }
 
 /* ── Range selector bar ── */
-.custom-range-panel {
-  position: sticky;
-  top: 104px;
-  z-index: 15;
-}
-
 .range-bar {
   position: sticky;
   top: 0;
@@ -330,20 +324,20 @@ main {
   background: var(--paper);
   border: 1.5px solid var(--border);
   border-radius: 14px;
-  padding: 18px 20px;
+  padding: 15px 15px;
   margin-bottom: 0px;
   box-shadow: 0 4px 20px rgba(15,27,46,0.06);
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px 16px;
 }
 
 .range-bar-inner {
+  flex: 1 0 100%;                 /* all date buttons on the first row */
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  grid-column: 1;
-  grid-row: 1;
 }
 
 .range-btn {
@@ -354,7 +348,7 @@ main {
   background: var(--cream);
   border: 1.5px solid var(--border);
   border-radius: 8px;
-  padding: 8px 14px;
+  padding: 4px 14px;
   cursor: pointer;
   transition: all 0.18s var(--ease);
 }
@@ -372,18 +366,27 @@ main {
 
 
 
+.range-btn-custom {
+  padding: 6px 14px;
+  font-size: .85rem;
+}
+
 @media (max-width: 640px) {
   .range-btn-custom { margin-left: 0; }
 }
 
 .custom-range-panel {
+  position: sticky;
+  top: 80px;
+  z-index: 15;
   display: flex;
-  gap: 14px;
-  align-items: end;
+  gap: 10px 16px;
+  align-items: center;
+
   flex-wrap: wrap;
   margin: 0 auto;
   margin-bottom: 28px;
-  padding: 14px 20px;
+  padding: 7px 20px;
   border-top: 1px solid var(--border);
   max-width: 1180px;
   background: var(--paper);
@@ -399,19 +402,20 @@ main {
 
 .custom-range-panel label {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 0.78rem;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 0.75rem;
   color: var(--muted);
   font-weight: 500;
 }
 
 .custom-range-panel input[type="date"] {
   font-family: 'Inter', sans-serif;
-  padding: 7px 10px;
+  padding: 4px 8px;
   border: 1.5px solid var(--border);
   border-radius: 6px;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
 .custom-range-panel input[type="date"]:disabled,
@@ -426,8 +430,8 @@ main {
   color: var(--paper);
   border: none;
   border-radius: 6px;
-  padding: 8px 18px;
-  font-size: 0.82rem;
+  padding: 6px 16px;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.18s var(--ease);
@@ -436,20 +440,16 @@ main {
 .apply-btn:hover { opacity: 0.88; }
 
 .range-context {
-  grid-column: 1;
-  margin: 14px 0 0;
+  margin: 0;
   font-size: 0.78rem;
   color: var(--muted);
 }
 
 .last-updated-inline {
+  order: 1;                       /* sits after .range-context, same row */
+  margin: 0;
   font-size: 0.76rem;
   color: var(--muted);
-  text-align: right;
-  align-self: start;
-  margin: 0;
-  grid-column: 2;
-  grid-row: 1;
 }
 
 .last-updated-inline strong {
@@ -906,7 +906,7 @@ main {
 
 /* ── Mobile tuning ── */
 
-@media (max-width: 640px) {
+@media (max-width: 605px) {
 
   .page-intro {
     padding: 24px 0 18px;
@@ -938,26 +938,16 @@ main {
   }
 
   .last-updated-inline {
-    text-align: left;
-    margin-top: 12px;
-    margin-bottom: 12px;
+    margin: 12px 0;
   }
 
 .custom-range-panel {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
     gap: 6px;
-    position: sticky;
     top: 0px;
     left: 0;
     right: 0;
-    z-index: 15;
-    background: var(--paper);
     padding: 6px 10px;
     margin: 0;
-    border-bottom: 1.5px solid var(--border);
     box-shadow: 0 4px 12px rgba(15,27,46,0.08);
   }
 
@@ -967,6 +957,8 @@ main {
   }
 
   .custom-range-panel label {
+    flex-direction: column;
+    align-items: stretch;
     font-size: 0.68rem;
     gap: 2px;
   }
@@ -997,11 +989,6 @@ main {
     margin-bottom: 0;
   }
 
-  .custom-range-panel {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: end;
-  }
   .custom-range-panel label,
   .apply-btn {
     width: auto;
@@ -1102,9 +1089,32 @@ main {
 
 .compare-table td:not(:first-child),
 .compare-table th:not(:first-child) {
-  text-align: center;
+  text-align: var(--cell-align, center);
   font-variant-numeric: tabular-nums;
 }
+
+/* Text-heavy comparison tables (left-aligned, top-aligned) */
+.compare-table--text {
+  --cell-align: left;
+}
+
+.compare-table--text td {
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.compare-table--text td:first-child {
+  width: 22%;
+}
+
+.compare-table--text .compare-group th {
+  padding-top: 22px;
+  color: var(--navy);
+}
+
+/* Per-index accent, shared by ETF tables and takeaway cards */
+.is-nifty { --accent: var(--c-nifty); }
+.is-sp500 { --accent: var(--c-sp500); }
 
 .compare-note {
   margin: 14px 0 0;
@@ -1169,6 +1179,82 @@ main {
   margin: 18px 0 10px;
 }
 
+.takeaway-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.takeaway-card {
+  padding: 16px 18px;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--accent, var(--c-nifty));
+  border-radius: 10px;
+}
+
+.takeaway-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+
+.takeaway-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.takeaway-card li {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.takeaway-card li:last-child {
+  margin-bottom: 0;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.faq-item[open] summary::after {
+  content: "\2013";
+}
+
 .table-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -1229,7 +1315,7 @@ main {
 }
 
 .etf-table td:first-child {
-  color: var(--c-sp500);
+  color: var(--accent, var(--c-sp500));
   font-weight: 700;
   white-space: nowrap;
 }
@@ -1367,5 +1453,281 @@ main {
     flex-direction: column;
     align-items: flex-start;
     padding: 22px 20px;
+  }
+}
+
+/* ════════════════════════════════════════════
+   CURRENCY MODE BAR (Nifty 50 vs S&P 500 page)
+   Desktop (901px+): one compact card, joined to the custom date bar and
+   sticky just below it. Mobile/tablet (900px and under): the card wrapper
+   disappears and the toggle row becomes the sticky strip.
+   --currency-sticky-top is set by currency-adjust.js (height of the date bar).
+════════════════════════════════════════════ */
+.currency-bar {
+  position: sticky;
+  top: var(--currency-sticky-top, 0px);
+  z-index: 14;                           /* just under the custom date bar (15) */
+  margin: 0 0 16px;
+  padding: 12px 14px 10px;
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-top: 50;
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 4px 12px rgba(15,27,46,0.08);
+}
+
+.currency-bar-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.currency-bar-label {
+  flex: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.currency-toggle {
+  display: flex;
+  gap: 2px;
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.currency-btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.80rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s var(--ease);
+}
+
+.currency-btn:hover { color: var(--navy); }
+
+.currency-btn.active {
+  background: var(--paper);
+  color: var(--navy);
+  box-shadow: 0 1px 4px rgba(15,27,46,0.12);
+}
+
+.currency-sub { display: none; }         /* the note under the bar explains each mode */
+
+/* One-line note: .note-short on desktop, .note-full on mobile/tablet */
+.currency-note {
+  margin: 16px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;                /* safety on very narrow desktop windows */
+}
+
+.currency-note .note-full { display: none; }
+
+.currency-warning {
+  margin: 4px 0 0;
+  font-size: 0.7rem;
+  font-style: italic;
+  color: var(--loss);
+}
+
+/* Desktop only: the range bar, custom date bar and currency bar are separate bars
+   that read as ONE rounded card. Only the outer corners stay round; the corners
+   where two bars touch are square. :has() / + limit this to bars that are actually
+   neighbours, so a page without a currency bar still gets a rounded bottom. */
+@media (min-width: 901px) {
+  .range-bar:has(+ .custom-range-panel) {
+    border-bottom: 0;                    /* the custom bar's top border is the divider */
+    border-radius: 14px 14px 0 0;
+  }
+
+  .range-bar + .custom-range-panel {
+    border-top-width: 1.5px;             /* same weight as the other divider */
+    border-radius: 0 0 14px 14px;
+  }
+
+  .custom-range-panel:has(+ .currency-bar) {
+    margin-bottom: 9;
+    border-radius: 0;                    /* middle bar: all four corners square */
+  }
+}
+
+/* Mobile + tablet */
+@media (max-width: 900px) {
+  .currency-bar { display: contents; }   /* lets the toggle row stick across all of <main> */
+
+  .currency-bar-top {
+    position: sticky;
+    top: var(--currency-sticky-top, 0px);
+    z-index: 14;
+    gap: 8px;
+    margin: 8px 0 0;
+    padding: 6px 10px;
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15,27,46,0.08);
+  }
+
+  .currency-toggle {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 3px;
+    border-radius: 10px;
+  }
+
+  .currency-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 7px 4px;
+    border-radius: 8px;
+    font-size: clamp(0.62rem, 2.9vw, 0.76rem);
+  }
+
+  .currency-note {
+    margin: 10px 2px 16px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .currency-note .note-full  { display: inline; }
+  .currency-note .note-short { display: none; }
+
+  .currency-warning {
+    margin: -8px 2px 16px;
+    font-size: 0.78rem;
+  }
+}
+
+/* Phones: no room for the "Currency mode" label (still read by screen readers) */
+@media (max-width: 640px) {
+  .currency-bar-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+/* Short landscape screens: don't pin a bar that eats the screen height */
+@media (max-height: 480px) and (orientation: landscape) {
+  .currency-bar,
+  .currency-bar-top { position: static; }
+}
+
+
+/* ════════════════════════════════════════════
+   NIFTY 50 vs S&P 500 PAGE: FAQ in two columns + related comparison cards
+   FAQ: single list on tablet/phone (unchanged); two independent columns of
+   card-style rows on desktop (901px+). Related cards: stacked, side by side on desktop.
+════════════════════════════════════════════ */
+@media (min-width: 901px) {
+  #faq .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+    align-items: start;
+  }
+
+  #faq .faq-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #faq .faq-item,
+  #faq .faq-item:last-child {
+    background: var(--cream);
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    padding: 0 16px;
+  }
+
+  #faq .faq-item[open] {
+    background: var(--paper);
+    border-color: var(--c-nifty);
+  }
+
+  #faq .faq-item summary {
+    padding: 13px 0;
+    font-size: 0.9rem;
+  }
+
+  /* chevron instead of +/– */
+  #faq .faq-item summary::after,
+  #faq .faq-item[open] summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin: -4px 4px 0 0;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg);
+    transition: transform 0.2s var(--ease);
+  }
+
+  #faq .faq-item[open] summary::after {
+    margin-top: 2px;
+    transform: rotate(-135deg);
+  }
+
+  #faq .faq-item p {
+    font-size: 0.86rem;
+    margin: 0 0 14px;
+  }
+}
+
+.related-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 901px) {
+  .related-compare-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .related-compare-grid .related-compare-card {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .related-compare-grid .related-compare-btn {
+    margin-top: auto;
+  }
+}
+
+
+/* ════════════════════════════════════════════
+   ETF TABLES (Nifty 50 page): wider "Primary Use Case" column on phones/tablets
+   Applies only to tables with class .etf-table--wide-use. The table already
+   scrolls sideways inside .table-scroll, so a wider last column costs no layout space.
+════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .etf-table--wide-use th:last-child {
+    white-space: nowrap;
+  }
+
+  .etf-table--wide-use th:last-child,
+  .etf-table--wide-use td:last-child {
+    min-width: 380px;
+    text-align: left;
   }
 }
