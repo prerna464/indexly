@@ -10,7 +10,17 @@
    
 const COLORS = window.COMPARE_CONFIG.colors;
 
-  const RISK_FREE_RATE = 0.0405; // 4-week T-bill yield, ~Aug 2026, source: tradingeconomics.com/united-states/4-week-bill-yield
+  // Annual risk-free rate by currency. USD is the default for every page.
+  // A page can add or override rates via COMPARE_CONFIG.riskFree (the Nifty page adds INR).
+  // USD: 4-week T-bill yield, ~Aug 2026, source: tradingeconomics.com/united-states/4-week-bill-yield
+  const RISK_FREE = Object.assign({ USD: 0.0405 }, window.COMPARE_CONFIG.riskFree);
+
+  // The Sharpe ratio must use the risk-free rate of the currency the returns are measured in.
+  // Pages without currency adjustment have no CurrencyAdjust, so they stay on USD.
+  function riskFreeFor(key) {
+    const ccy = window.CurrencyAdjust ? window.CurrencyAdjust.currencyOf(key) : "USD";
+    return RISK_FREE[ccy] ?? RISK_FREE.USD;
+  }
   const LABELS = MARKET_DATA.meta.labels;
   const SERIES = MARKET_DATA.series;
 
@@ -73,11 +83,12 @@ const COLORS = window.COMPARE_CONFIG.colors;
     const dates = SERIES[key].map(p => p.date);
     const si = findClosestIndex(start, dates);
     const ei = findClosestIndex(end, dates);
-    return SERIES[key].slice(si, ei + 1);
+    const slice = SERIES[key].slice(si, ei + 1);
+    return window.CurrencyAdjust ? window.CurrencyAdjust.adjust(key, slice) : slice;
   }
 
   // ── Metrics ──
-  function computeMetrics(slice) {
+  function computeMetrics(slice, riskFree) {
     const n = slice.length;
     if (n < 2) return null;
 
@@ -103,7 +114,7 @@ const COLORS = window.COMPARE_CONFIG.colors;
       volPct = stdDev * Math.sqrt(252) * 100;
 
       if (volPct > 0) {
-        sharpe = (cagrPct / 100 - RISK_FREE_RATE) / (volPct / 100);
+        sharpe = (cagrPct / 100 - riskFree) / (volPct / 100);
       }
     }
 
@@ -149,7 +160,7 @@ const COLORS = window.COMPARE_CONFIG.colors;
   function renderMetricsTable() {
     const { start, end } = getStartEndDates();
     const m = {};
-    KEYS.forEach(key => { m[key] = computeMetrics(getSlice(key, start, end)); });
+    KEYS.forEach(key => { m[key] = computeMetrics(getSlice(key, start, end), riskFreeFor(key)); });
 
     const rows = [
       { label: "Return",                 get: x => x ? fmtPct(x.returnPct) : "—",       cls: x => x ? cellClass(x.returnPct) : "muted" },
@@ -186,9 +197,10 @@ const COLORS = window.COMPARE_CONFIG.colors;
 
     const datasets = KEYS.map(key => {
       const slice = getSlice(key, start, end);
+      if (!slice.length) return null;
       const base  = slice[0].close;
       return {
-        label:            LABELS[key],
+        label:            window.CurrencyAdjust ? window.CurrencyAdjust.label(key, LABELS[key]) : LABELS[key],
         data:             slice.map(p => ({ x: toTS(p.date), y: ((p.close - base) / base) * 100 })),
         borderColor:      COLORS[key],
         backgroundColor:  COLORS[key],
@@ -197,7 +209,7 @@ const COLORS = window.COMPARE_CONFIG.colors;
         pointHoverRadius: 4,
         tension:          0.15,
       };
-    });
+    }).filter(Boolean);
 
     if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
 
@@ -301,6 +313,8 @@ const COLORS = window.COMPARE_CONFIG.colors;
     renderAll();
     setTimeout(() => { if (chartInstance) chartInstance.resize(); }, 200);
   }
+
+  window.addEventListener("currencychange", renderAll);
 
   window.addEventListener("resize", () => {
     if (chartInstance) {

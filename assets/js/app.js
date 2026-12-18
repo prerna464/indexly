@@ -75,7 +75,6 @@ function rangeToStartDate(range) {
     case "3M":  return addDays(LAST_DATE, -91);
     case "6M":  return addDays(LAST_DATE, -182);
     case "YTD": return LAST_DATE.slice(0, 4) + "-01-01";
-    case "2Y":  return addDays(LAST_DATE, -730);
     case "3Y":  return addDays(LAST_DATE, -1095);
     case "5Y":  return addDays(LAST_DATE, -1826);
     default:    return addDays(LAST_DATE, -365);
