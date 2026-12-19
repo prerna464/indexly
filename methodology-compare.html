@@ -12,7 +12,7 @@
   <title>Methodology — How Comparison Metrics Are Calculated | BenchReturn</title>
   <meta
     name="description"
-    content="How BenchReturn calculates Return, CAGR, Annualized Volatility, Maximum Drawdown, and Sharpe Ratio on head-to-head index comparison pages like S&P 500 vs NASDAQ 100."
+    content="How BenchReturn calculates Return, CAGR, Annualized Volatility, Maximum Drawdown, and Sharpe Ratio on head-to-head index comparison pages like S&P 500 vs NASDAQ 100 and Nifty 50 vs S&P 500, including currency-adjusted modes."
   />
 
   <meta
@@ -60,6 +60,7 @@
           <div class="nav-dropdown-menu">
             <a href="sp500-vs-nasdaq100.html" class="nav-dropdown-link">S&amp;P 500 vs NASDAQ 100</a>
             <a href="sp500-vs-dow-jones.html" class="nav-dropdown-link">S&amp;P 500 vs Dow Jones</a>
+            <a href="nifty50-vs-sp500.html" class="nav-dropdown-link">Nifty 50 vs S&amp;P 500</a>
           </div>
         </div>
 
@@ -80,7 +81,7 @@
     <section class="page-intro legal-intro">
       <p class="eyebrow">How the comparison numbers work</p>
       <h1 class="page-title">Comparison Page Methodology</h1>
-      <p class="page-sub">A plain-language explanation of how Return, CAGR, Volatility, Maximum Drawdown, and Sharpe Ratio are calculated on BenchReturn's head-to-head comparison pages, such as S&amp;P 500 vs NASDAQ 100.</p>
+      <p class="page-sub">A plain-language explanation of how Return, CAGR, Volatility, Maximum Drawdown, and Sharpe Ratio are calculated on BenchReturn's head-to-head comparison pages, such as S&amp;P 500 vs NASDAQ 100 and Nifty 50 vs S&amp;P 500, including how the currency modes work.</p>
     </section>
 
     <!-- ============ METHODOLOGY CONTENT ============ -->
@@ -88,36 +89,51 @@
       <h2>Data source and update frequency</h2>
       <p>Comparison pages use the same daily closing values as BenchReturn's main markets page, sourced from publicly available market data. Each index updates once per day after that market's official close. See the <a href="methodology.html">main Methodology page</a> for details on trading-day resolution and holiday handling, which apply here identically.</p>
 
-      <h2>Return</h2>
+      <h2 id="return">Return</h2>
       <p>The percentage change between the closing value on the selected start date and the closing value on the selected end date:</p>
       <p><strong>Return % = ((End Close − Start Close) ÷ Start Close) × 100</strong></p>
+      <p>*Returns are price returns based on index closing values and exclude dividends.</p>
 
-      <h2>CAGR (Compound Annual Growth Rate)</h2>
+      <h2 id="cagr">CAGR (Compound Annual Growth Rate)</h2>
       <p>CAGR expresses the return as a smoothed annual growth rate, allowing periods of different lengths to be compared fairly:</p>
       <p><strong>CAGR % = ((End Close ÷ Start Close) ^ (1 ÷ Years) − 1) × 100</strong></p>
+      <p>Years is the number of calendar days between the first and last closing value used, divided by 365.25.</p>
       <p>For date ranges shorter than one month, CAGR is annualized from a very short period and can appear unusually large or small. It is shown for consistency but should be treated as illustrative, not meaningful, over very short windows.</p>
 
-      <h2>Annualized Volatility</h2>
+      <h2 id="volatility">Annualized Volatility</h2>
       <p>Volatility measures how much an index's daily returns typically fluctuate. BenchReturn calculates the standard deviation of daily percentage changes across the selected date range, then annualizes it by multiplying by the square root of 252 (the approximate number of trading days in a year):</p>
       <p><strong>Volatility % = Standard Deviation of Daily Returns × √252 × 100</strong></p>
+      <p>Daily returns are simple close-to-close percentage changes, and the standard deviation is the sample standard deviation (dividing by n − 1). This is realized volatility, measured from actual past closing prices. It is not a forecast, and it is not an options-implied measure such as the VIX or India VIX, so it will not match those figures.</p>
       <p>Volatility requires at least 3 data points to calculate. For shorter ranges, it is shown as "—" rather than an unreliable figure. A higher or lower volatility number is not inherently "better" or "worse" — it depends on an investor's own risk tolerance and goals.</p>
 
-      <h2>Maximum Drawdown</h2>
+      <h2 id="max-drawdown">Maximum Drawdown</h2>
       <p>Maximum Drawdown measures the largest peak-to-trough decline within the selected date range — the worst percentage drop an investor holding through that period would have experienced, measured from the highest point reached so far down to the lowest point that followed it:</p>
       <p><strong>Max Drawdown % = ((Trough Close − Peak Close) ÷ Peak Close) × 100</strong></p>
       <p>This is always shown as zero or negative, since it measures a decline from a prior peak.</p>
 
-      <h2>Sharpe Ratio</h2>
+      <h2 id="sharpe-ratio">Sharpe Ratio</h2>
       <p>Sharpe Ratio measures return earned per unit of risk taken, using an assumed risk-free rate:</p>
       <p><strong>Sharpe Ratio = (CAGR − Risk-Free Rate) ÷ Annualized Volatility</strong></p>
-      <p>BenchReturn currently assumes a risk-free rate of 3.7% annually, based on the U.S. 4-Week Treasury Bill yield. This is a stated assumption, not a live rate — it is refreshed periodically by hand, not pulled automatically.</p>
+      <p>This is a simplified Sharpe Ratio. It uses CAGR and annualized volatility for the selected range, not the average of daily excess returns used in a textbook calculation, so it may differ from Sharpe figures published elsewhere.</p>
+      <p>The risk-free rate is a stated assumption, matched to the currency the returns are measured in: 4.05% annually for USD (based on the U.S. 4-Week Treasury Bill yield) and 5.88% annually for INR (based on the India 91-day Treasury Bill yield). These are not live rates. They are refreshed periodically by hand. Pages without currency adjustment, such as S&amp;P 500 vs NASDAQ 100, use the USD rate.</p>
       <p>Because Sharpe Ratio depends on both CAGR and Volatility, it inherits the same short-range limitations described above and is shown as "—" wherever Volatility cannot be calculated.</p>
 
-      <h2>Current Index Characteristics</h2>
+      <h2 id="currency-modes">Currency modes (Nifty 50 vs S&amp;P 500)</h2>
+      <p>The Nifty 50 is quoted in Indian rupees (INR) and the S&amp;P 500 in U.S. dollars (USD). Because the USD/INR exchange rate moves too, the Nifty 50 vs S&amp;P 500 page offers three modes:</p>
+      <p><strong>Local Currency:</strong> each index is shown exactly as quoted, with no exchange-rate adjustment. Each index's metrics are measured in its own currency, so the two columns are not like-for-like. Use one of the other two modes for a fair comparison.</p>
+      <p><strong>USD Adjusted:</strong> the Nifty 50 is converted into U.S. dollars using daily USD/INR closing rates, and the S&amp;P 500 stays in dollars. This shows what a dollar-based investor would have earned.</p>
+      <p><strong>INR Adjusted:</strong> the S&amp;P 500 is converted into Indian rupees using daily USD/INR closing rates, and the Nifty 50 stays in rupees. This shows what an Indian investor holding the U.S. index would have earned.</p>
+      <p>The conversion is applied to the closing values before any metric is calculated, so Return, CAGR, Volatility, Maximum Drawdown, Sharpe Ratio and the chart all reflect the selected mode. Each closing value is converted using the USD/INR rate for the same date. If there is no rate for that date (for example on a weekend or an exchange-rate holiday), the most recent earlier rate is used. Exchange-rate moves can add to or offset an index's own movement, so currency adjustment can raise or lower volatility and drawdown. The Sharpe Ratio uses the risk-free rate for the currency shown. If a selected range starts before the first date in the USD/INR history, the days without an exchange rate are left out of currency-adjusted results, and the page shows a notice with the date they start from. Exchange rates are approximate, and results do not include transaction costs, remittance charges, taxes or fund expenses.</p>
+
+      <h2 id="trading-calendars">Different trading calendars</h2>
+      <p>India and the United States have different market holidays. When you select a date range, each index looks for the closest day it actually traded, at or before the date selected, as described on the <a href="methodology.html">main Methodology page</a>. If a date is a holiday in only one of the two countries, that index uses an earlier day than the other. For example, if the start date is a holiday in India but a normal trading day in the U.S., the Nifty 50 is measured from the previous Indian trading day while the S&amp;P 500 is measured from the selected day. The difference is usually one to a few days and has only a small effect on long ranges, but it can matter on very short ones. The "Last updated" date shown is the most recent date across both indices.</p>
+
+      <h2 id="index-characteristics">Current Index Characteristics</h2>
       <p>Figures such as P/E Ratio, Dividend Yield, and Number of Constituents shown on comparison pages are <strong>current values, refreshed periodically by hand</strong> — they are independent of the date range selector and do not reflect historical values for the selected period. P/E Ratio specifically refers to trailing twelve-month (TTM) earnings, not forward estimates. These figures can vary somewhat between data providers — for example, due to differences in how trailing earnings are calculated or reporting lag — so treat them as reasonable approximations rather than exact, real-time figures.</p>
+      <p>The Nifty 50 vs S&amp;P 500 page adds rows on trading hours, share of home market, access routes for Indian and U.S. investors, and tax treatment for Indian residents. These are dated where shown and are also independent of the date range and currency mode. Tax, remittance (such as LRS and TCS) and fund-house limits change often, so treat them as general information and confirm current rules with a qualified tax professional.</p>
 
       <h2>Informational purposes only</h2>
-      <p>BenchReturn's comparison pages are a research and educational tool, not financial or investment advice. ETF and fund mentions are illustrative examples, not recommendations. Past performance does not predict future results. Always conduct your own research, or consult a licensed financial advisor, before making investment decisions.</p>
+      <p>BenchReturn's comparison pages are a research and educational tool, not financial or investment advice. Tax and remittance notes are general information, not tax advice. ETF and fund mentions are illustrative examples, not recommendations. Past performance does not predict future results. Always conduct your own research, or consult a licensed financial advisor, before making investment decisions.</p>
     </section>
   </main>
 
