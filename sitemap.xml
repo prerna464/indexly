@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://benchreturn.com/</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://benchreturn.com/methodology.html</loc>
@@ -14,18 +14,22 @@
   </url>
   <url>
     <loc>https://benchreturn.com/privacy-policy.html</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://benchreturn.com/sp500-vs-nasdaq100.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://benchreturn.com/methodology-compare.html</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://benchreturn.com/sp500-vs-dow-jones.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://benchreturn.com/nifty50-vs-sp500.html</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>
